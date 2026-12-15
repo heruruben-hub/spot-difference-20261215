@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Tales — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="logo" aria-hidden="true"><span class="eye"></span><span class="eye alt"></span></div>
+      <div>
+        <h1>Twin Tales</h1>
+        <p>spot the difference</p>
+      </div>
+    </div>
+    <div id="level-picker" role="tablist" aria-label="Levels"></div>
+    <div id="top-actions">
+      <button id="btn-sound" class="chip-btn" title="Sound on/off (M)">♪ Sound</button>
+      <button id="btn-pause" class="chip-btn" title="Pause (P)">❚❚ Pause</button>
+      <button id="btn-restart" class="chip-btn" title="Restart level (R)">↻ Restart</button>
+    </div>
+  </header>
+
+  <section id="hud" aria-label="Game status">
+    <div class="hud-box" id="hud-level">
+      <span class="hud-label">Scene</span>
+      <strong id="level-name">Harbour Morning</strong>
+      <span id="level-sub">Level 1 · Gentle</span>
+    </div>
+    <div class="hud-box" id="hud-remaining">
+      <span class="hud-label">Differences left</span>
+      <strong><span id="remaining-count">7</span></strong>
+      <span id="found-count">found 0 of 7</span>
+    </div>
+    <div class="hud-box" id="hud-pips">
+      <span class="hud-label">Your finds</span>
+      <div id="pips"></div>
+      <span id="streak-label">click either picture</span>
+    </div>
+    <div class="hud-box" id="hud-timer">
+      <span class="hud-label">Time</span>
+      <strong id="timer-text">2:00</strong>
+      <div id="timer-track"><div id="timer-fill"></div></div>
+    </div>
+    <div class="hud-box" id="hud-score">
+      <span class="hud-label">Score</span>
+      <strong id="score-text">0</strong>
+      <span id="mistakes-text">mistakes 0</span>
+    </div>
+    <button id="btn-hint" title="Hint (H) — costs 50 points">
+      <span class="hint-icon">?</span>
+      <span>Hint<small id="hint-count">3 left · H</small></span>
+    </button>
+  </section>
+
+  <main id="stage">
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag">ORIGINAL</span><span class="panel-note">study me</span></figcaption>
+      <canvas id="panel-left" width="560" height="420"></canvas>
+    </figure>
+    <div id="versus" aria-hidden="true">vs</div>
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag alt">TWIN</span><span class="panel-note">something changed…</span></figcaption>
+      <canvas id="panel-right" width="560" height="420"></canvas>
+    </figure>
+
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <div id="overlay-stars">★★★</div>
+        <h2 id="overlay-title">Scene complete!</h2>
+        <p id="overlay-text">Every difference found.</p>
+        <div id="overlay-stats"></div>
+        <div id="overlay-actions">
+          <button id="btn-again" class="big-btn ghost">Play again</button>
+          <button id="btn-next" class="big-btn">Next scene →</button>
+        </div>
+      </div>
+    </div>
+    <div id="toast" hidden></div>
+  </main>
+
+  <footer id="helpbar">
+    <span><b>Mouse</b> click a difference in either picture</span>
+    <span><b>Shift / Z</b> magnifier</span>
+    <span><b>Arrows + Enter</b> keyboard hunt</span>
+    <span><b>Tab</b> switch picture</span>
+    <span><b>H</b> hint</span>
+    <span><b>P</b> pause</span>
+    <span id="message">Find all 7 differences before the clock runs out. A wrong click costs 5 seconds!</span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
